@@ -54,6 +54,7 @@ LineageOS 23.2 plus:
 | frameworks/hardware/interfaces/0001 | libsensorndkbridge: one ALooper per thread and broadcast wakeups; with a single shared looper the camera daemon hung when a session closed (sensor thread never woke, `pthread_join` blocked) and the camera could not be reopened |
 | hardware/qcom-caf/bt/0001 | libbt-vendor with `USE_OLD_WCNSS_FILTER` (the msm8994 `wcnss_filter` blob uses unprefixed `wc_transport.*`) and without BT NV address support, as on Android 13 |
 | packages/modules/Bluetooth/0001 | `bluetooth.hfp.wbs.supported` (default true) lets a device turn off wideband speech; cityman sets it to false because mSBC over the PCM path gave no call audio |
+| art/0001 | `CacheOperationsMaySegFault()` stops refusing the zygote JIT code cache when `ro.dalvik.vm.cache_maintenance_safe` is true. ART refuses it on every arm64 kernel older than 3.12, so on 3.10 no process had a JIT and no app profile was saved. The cityman kernel has the fix the check guards against (EL0 cache maintenance treated as a write) |
 | frameworks/base/0001 | app compaction off by default: the 3.10 kernel has no `process_madvise` |
 | frameworks/base/0002 | cached processes can be killed right after boot (3 GB device) |
 | packages/apps/PhhIms/0001 | feed the uplink AMR encoder one 20 ms frame at a time: this ROM picks `OMX.google.amrnb.encoder`, whose input buffer holds one frame, and a 40 ms microphone read overflowed it and killed phh as soon as a call was answered |

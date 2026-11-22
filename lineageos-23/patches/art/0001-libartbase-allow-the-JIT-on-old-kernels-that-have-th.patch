@@ -1,0 +1,46 @@
+From 6b8ef47cfb54e87bc807c097bef3c4b770add0c5 Mon Sep 17 00:00:00 2001
+From: giannoccarol <giannoccarol@users.noreply.github.com>
+Date: Sun, 22 Nov 2026 21:11:48 +0100
+Subject: [PATCH] libartbase: allow the JIT on old kernels that have the cache
+ maintenance fix
+
+CacheOperationsMaySegFault() returns true on every arm64 kernel older than 3.12, so
+the zygote cannot create its JIT code cache and no process gets a JIT or records
+profiles. The fault it guards against (EL0 cache maintenance treated as a write,
+fixed upstream by db6f41063cbd) is also fixed in some older device kernels.
+Those devices can set ro.dalvik.vm.cache_maintenance_safe=true.
+
+Change-Id: I6dc46b439dd2c40beea4a07dd26498b6b78fd974
+---
+ libartbase/base/utils.cc | 8 ++++++++
+ 1 file changed, 8 insertions(+)
+
+diff --git a/libartbase/base/utils.cc b/libartbase/base/utils.cc
+index 4c38566..fd84a4b 100644
+--- a/libartbase/base/utils.cc
++++ b/libartbase/base/utils.cc
+@@ -31,6 +31,7 @@
+ #include <string>
+ 
+ #include "android-base/file.h"
++#include "android-base/properties.h"
+ #include "android-base/stringprintf.h"
+ #include "android-base/strings.h"
+ #include "base/mem_map.h"
+@@ -183,6 +184,13 @@ bool CacheOperationsMaySegFault() {
+   //
+   // This behaviour means we should avoid the dual view JIT on the device. This is just
+   // an issue when running tests on devices that have an old kernel.
++  //
++  // Some devices run a kernel older than 3.12 that carries the fix (for 3.10:
++  // "arm64: avoid segfault on el0 cache maintenance"). Without this property the zygote
++  // cannot create its JIT code cache there, and no process gets a JIT or saves profiles.
++  if (android::base::GetBoolProperty("ro.dalvik.vm.cache_maintenance_safe", false)) {
++    return false;
++  }
+   return !IsKernelVersionAtLeast(3, 12);
+ #else
+   return false;
+-- 
+2.56.1
+
