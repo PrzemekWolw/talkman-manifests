@@ -5,23 +5,23 @@
      Legacy kernel support: Ultra-Legacy-Hippeastrum legacy_support_patches,
      applied with ./apply-patches.sh after every sync. -->
 <manifest>
-  <remote name="github" fetch="https://github.com/" />
+  <remote name="pw" fetch="https://github.com/" />
 
-  <project name="PrzemekWolw/android_device_msft_talkman" path="device/msft/talkman" remote="github" revision="lineage-23.2-talkman" />
-  <project name="PrzemekWolw/android_kernel_mmo_msm8994" path="kernel/mmo/msm8994" remote="github" revision="lineage-23.2-talkman" />
-  <project name="PrzemekWolw/android_vendor_msft_talkman" path="vendor/msft/talkman" remote="github" revision="lineage-23.2-talkman" />
-  <project name="PrzemekWolw/talkman-iris" path="vendor/talkman-iris" remote="github" revision="lineage-23.2-talkman" />
-  <project name="PrzemekWolw/android_packages_apps_TalkmanParts" path="packages/apps/TalkmanParts" remote="github" revision="lineage-23.2-talkman" />
-  <project name="krazey/ims" path="packages/apps/PhhIms" remote="github" revision="a3fec01ebc4f51c39026565c4a451fef454637fa" />
+  <project name="PrzemekWolw/android_device_msft_talkman" path="device/msft/talkman" remote="pw" revision="lineage-23.2-talkman" />
+  <project name="PrzemekWolw/android_kernel_mmo_msm8994" path="kernel/mmo/msm8994" remote="pw" revision="lineage-23.2-talkman" />
+  <project name="PrzemekWolw/android_vendor_msft_talkman" path="vendor/msft/talkman" remote="pw" revision="lineage-23.2-talkman" />
+  <project name="PrzemekWolw/talkman-iris" path="vendor/talkman-iris" remote="pw" revision="lineage-23.2-talkman" />
+  <project name="PrzemekWolw/android_packages_apps_TalkmanParts" path="packages/apps/TalkmanParts" remote="pw" revision="lineage-23.2-talkman" />
+  <project name="krazey/ims" path="packages/apps/PhhIms" remote="pw" revision="a3fec01ebc4f51c39026565c4a451fef454637fa" />
 
-  <project name="PrzemekWolw/hardware_qcom_display" path="hardware/qcom-caf/msm8994/display" remote="github" revision="lineage-23.0-caf-msm8994" />
-  <project name="PrzemekWolw/hardware_qcom_audio" path="hardware/qcom-caf/msm8994/audio" remote="github" revision="lineage-23.0-caf-msm8994" />
-  <project name="PrzemekWolw/hardware_qcom_media" path="hardware/qcom-caf/msm8994/media" remote="github" revision="lineage-23.0-caf-msm8994" />
-  <project name="LineageOS/android_hardware_sony_timekeep" path="hardware/sony/timekeep" remote="github" revision="lineage-23.2" />
-  <project name="PrzemekWolw/legacy_support_patches" path="legacy_support_patches" remote="github" revision="lineage-23.2" />
-  <project name="PrzemekWolw/android_device_qcom_sepolicy" path="device/qcom/sepolicy-legacy" remote="github" revision="lineage-23.2-legacy" />
+  <project name="PrzemekWolw/hardware_qcom_display" path="hardware/qcom-caf/msm8994/display" remote="pw" revision="lineage-23.0-caf-msm8994" />
+  <project name="PrzemekWolw/hardware_qcom_audio" path="hardware/qcom-caf/msm8994/audio" remote="pw" revision="lineage-23.0-caf-msm8994" />
+  <project name="PrzemekWolw/hardware_qcom_media" path="hardware/qcom-caf/msm8994/media" remote="pw" revision="lineage-23.0-caf-msm8994" />
+  <project name="LineageOS/android_hardware_sony_timekeep" path="hardware/sony/timekeep" remote="pw" revision="lineage-23.2" />
+  <project name="PrzemekWolw/legacy_support_patches" path="legacy_support_patches" remote="pw" revision="lineage-23.2" />
+  <project name="PrzemekWolw/android_device_qcom_sepolicy" path="device/qcom/sepolicy-legacy" remote="pw" revision="lineage-23.2-legacy" />
 
   <remove-project name="LineageOS/android_hardware_qcom_audio" />
-  <project name="PrzemekWolw/android_hardware_qcom_audio" path="hardware/qcom/audio" remote="github" revision="lineage-21.0" />
-  <project name="PrzemekWolw/android_hardware_qcom_gps" path="hardware/qcom/gps" remote="github" revision="lineage-21.0" />
+  <project name="PrzemekWolw/android_hardware_qcom_audio" path="hardware/qcom/audio" remote="pw" revision="lineage-21.0" />
+  <project name="PrzemekWolw/android_hardware_qcom_gps" path="hardware/qcom/gps" remote="pw" revision="lineage-21.0" />
 </manifest>
