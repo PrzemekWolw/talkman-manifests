@@ -31,7 +31,7 @@ index 86ed3d6..c3ef1d4 100644
 +    char slot[PROPERTY_VALUE_MAX], config[PROPERTY_VALUE_MAX];
 +    int i;
  
-     property_get("vendor.radio.cityman.voice_slot", slot, "");
+     property_get("vendor.radio.talkman.voice_slot", slot, "");
 +    /*
 +     * An outgoing call can switch the audio mode a few ms before the dial
 +     * reaches the radio HAL, which publishes the voice session on dial: on a
@@ -40,7 +40,7 @@ index 86ed3d6..c3ef1d4 100644
 +    property_get("persist.radio.multisim.config", config, "");
 +    for (i = 0; i < 20 && !strcmp(config, "dsds") && (!slot[0] || !strcmp(slot, "0")); i++) {
 +        usleep(25 * 1000);
-+        property_get("vendor.radio.cityman.voice_slot", slot, "");
++        property_get("vendor.radio.talkman.voice_slot", slot, "");
 +    }
      return strcmp(slot, "2") ? USECASE_VOICE_CALL : USECASE_VOICE2_CALL;
  }

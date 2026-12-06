@@ -9,7 +9,7 @@ subscription: on a dual SIM phone calls on SIM 2 connected without
 audio in either direction.
 
 The radio HAL writes the slot of the call in progress to
-vendor.radio.cityman.voice_slot. When it reads 2, voice_start_call
+vendor.radio.talkman.voice_slot. When it reads 2, voice_start_call
 starts USECASE_VOICE2_CALL (voice2-call mixer path, Voice2 PCM device)
 with VSID 0x10DC1000, and voice_stop_call stops the same use case.
 Single SIM phones never set the property and keep the old behaviour.
@@ -56,7 +56,7 @@ index 6345a38..86ed3d6 100644
 + * Without the multi voice session extension every call used the first voice
 + * session, which the modem binds to the first subscription: on a dual SIM
 + * phone calls on SIM 2 connected without audio. The radio HAL writes the slot
-+ * of the call in progress to vendor.radio.cityman.voice_slot; slot 2 starts
++ * of the call in progress to vendor.radio.talkman.voice_slot; slot 2 starts
 + * the second session (voice2-call path, Voice2 PCM device, VSID 0x10DC1000).
 + * Single SIM phones never set it.
 + */
@@ -66,7 +66,7 @@ index 6345a38..86ed3d6 100644
 +{
 +    char slot[PROPERTY_VALUE_MAX];
 +
-+    property_get("vendor.radio.cityman.voice_slot", slot, "");
++    property_get("vendor.radio.talkman.voice_slot", slot, "");
 +    return strcmp(slot, "2") ? USECASE_VOICE_CALL : USECASE_VOICE2_CALL;
 +}
 +
